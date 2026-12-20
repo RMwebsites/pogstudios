@@ -3,7 +3,7 @@
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-V = "17"  # bump to bust the CSS/JS cache
+V = "18"  # bump to bust the CSS/JS cache
 
 def t(pt, en):
     return f'<span class="pt">{pt}</span><span class="en">{en}</span>'
@@ -74,9 +74,9 @@ def head(title_pt, title_en, desc):
 <title>{title_pt}</title>
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#EDEDED">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta property="og:image" content="https://rmwebsites.github.io/pogstudios/assets/icon-512.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v={V}">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v={V}">
+<meta property="og:image" content="https://rmwebsites.github.io/pogstudios/assets/icon-512.png?v={V}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Caveat:wght@500..700&family=Instrument+Serif&family=Six+Caps&display=swap" rel="stylesheet">

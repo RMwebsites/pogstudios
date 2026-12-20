@@ -13,3 +13,9 @@ for s in 512 180; do ffmpeg -hide_banner -loglevel error -y -i out/icon-c.png -v
 ffmpeg -hide_banner -loglevel error -y -i out/icon-fav.png -vf scale=32:32:flags=lanczos final/pog-favicon-32.png
 ffmpeg -hide_banner -loglevel error -y -i out/poster-2.png -vf "scale=-1:1350:flags=lanczos,pad=1080:1350:(ow-iw)/2:0:color=0xEDEDED" final/pog-poster-instagram.png
 ls -la final
+# site icons = concept A (chosen by the user), rendered at 2x for sharp edges
+"$CH" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=2 --window-size=1024,1024 --virtual-time-budget=8000 --screenshot="$W/out/icon-a@2x.png" "file:///$W/src/icon-a.html" >/dev/null 2>&1
+for s in 1080 400 320; do ffmpeg -hide_banner -loglevel error -y -i out/icon-a@2x.png -vf scale=$s:$s:flags=lanczos final/pog-pfp-$s.png; done
+ffmpeg -hide_banner -loglevel error -y -i out/icon-a@2x.png -vf scale=32:32:flags=lanczos ../assets/favicon-32.png
+ffmpeg -hide_banner -loglevel error -y -i out/icon-a@2x.png -vf scale=180:180:flags=lanczos ../assets/apple-touch-icon.png
+ffmpeg -hide_banner -loglevel error -y -i out/icon-a@2x.png -vf scale=512:512:flags=lanczos ../assets/icon-512.png
