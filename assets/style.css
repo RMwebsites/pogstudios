@@ -263,7 +263,7 @@ html.still .rv,html.still .ln>span,html.still .mark{transition:none!important}
 @media (max-width:1100px){
   .top-l{gap:16px}.top-r{gap:12px}
   .hero{grid-template-columns:minmax(0,1fr);padding-right:var(--pad);gap:40px}
-  .stack{max-width:none}
+  .stack{max-width:600px}
   .hero-media{margin-right:calc(var(--pad) * -1)}
   .band,.split,.contact,.about{grid-template-columns:minmax(0,1fr);gap:50px;padding-left:var(--pad);padding-right:var(--pad)}
   .framed{max-width:420px;margin:0 auto}
