@@ -3,7 +3,7 @@
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-V = "14"  # bump to bust the CSS/JS cache
+V = "17"  # bump to bust the CSS/JS cache
 
 def t(pt, en):
     return f'<span class="pt">{pt}</span><span class="en">{en}</span>'
@@ -16,10 +16,10 @@ LEFT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=
 RIGHT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 4l8 8-8 8"/></svg>'
 CURL = '<svg viewBox="0 0 60 30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" class="draw"><path d="M58 22C44 4 22 2 4 14"/><path d="M4 14l11-1M4 14l4 10"/></svg>'
 
-IG_CO = "https://instagram.com/pogzadalda"
+IG_CO = "https://instagram.com/pogstudios"
 IG_RAFA = "https://instagram.com/rafa"
 IG_MIGUEL = "https://instagram.com/miguel"
-MAIL = "ola@pogzada.pt"
+MAIL = "ola@pogstudios.pt"
 PHONE = "+351 9XX XXX XXX"
 
 PAGES = [
@@ -74,7 +74,9 @@ def head(title_pt, title_en, desc):
 <title>{title_pt}</title>
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#EDEDED">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%231E1E1E'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-weight='900' font-size='34' fill='%23EDEDED' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:image" content="https://rmwebsites.github.io/pogzada/assets/icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Caveat:wght@500..700&family=Instrument+Serif&family=Six+Caps&display=swap" rel="stylesheet">
@@ -91,16 +93,16 @@ def header(cur):
     <button class="pill lang" data-lang-toggle data-lang-label aria-label="Mudar língua / Switch language">PT {CHEV}</button>
     <a class="pill cta" href="contacto.html">{t("Pedir orçamento", "Get a quote")}</a>
   </div>
-  <a class="logo" href="index.html" aria-label="PogzadaLDA, início">POGZADA<span class="lda" aria-hidden="true">lda</span></a>
+  <a class="logo" href="index.html" aria-label="POG Studios, início">POG<span class="lda" aria-hidden="true">studios</span></a>
   <div class="top-r">
-    <a class="icon ig" href="{IG_CO}" target="_blank" rel="noopener" aria-label="Instagram @pogzadalda">{IG}</a>
+    <a class="icon ig" href="{IG_CO}" target="_blank" rel="noopener" aria-label="Instagram @pogstudios">{IG}</a>
     <button class="icon" data-menu aria-expanded="false" aria-label="Menu">{MENU}</button>
   </div>
 </header>
 <div class="menu" aria-hidden="false">
   <div class="menu-top"><button class="icon" data-menu aria-label="Fechar menu">{CLOSE}</button></div>
   <nav>{links}</nav>
-  <div class="menu-foot"><a href="mailto:{MAIL}">{MAIL}</a><a href="{IG_CO}" target="_blank" rel="noopener">@pogzadalda</a></div>
+  <div class="menu-foot"><a href="mailto:{MAIL}">{MAIL}</a><a href="{IG_CO}" target="_blank" rel="noopener">@pogstudios</a></div>
 </div>
 <main>'''
 
@@ -109,16 +111,16 @@ def footer():
     return f'''</main>
 <footer class="foot">
   <div class="foot-grid">
-    <div><span class="tall">Pogzada</span></div>
+    <div><span class="tall">POG Studios</span><span class="foot-mean">Power of Graphics</span></div>
     <div><h4>{t("Páginas", "Pages")}</h4><ul>{links}</ul></div>
     <div><h4>{t("Fala connosco", "Say hello")}</h4><ul>
       <li><a href="mailto:{MAIL}">{MAIL}</a></li>
       <li>{PHONE}</li>
-      <li><a href="{IG_CO}" target="_blank" rel="noopener">@pogzadalda</a></li>
+      <li><a href="{IG_CO}" target="_blank" rel="noopener">@pogstudios</a></li>
       <li><a href="{IG_RAFA}" target="_blank" rel="noopener">@rafa</a> · <a href="{IG_MIGUEL}" target="_blank" rel="noopener">@miguel</a></li>
     </ul></div>
   </div>
-  <div class="foot-bot"><span>© 2026 PogzadaLDA. {t("Lisboa, Portugal.", "Lisbon, Portugal.")}</span><span>{t("Feito à mão, sem templates.", "Handmade, no templates.")}</span></div>
+  <div class="foot-bot"><span>© 2026 POG Studios. {t("Lisboa, Portugal.", "Lisbon, Portugal.")}</span><span>{t("Feito à mão, sem templates.", "Handmade, no templates.")}</span></div>
 </footer>
 <script src="assets/site.js?v={V}" defer></script>
 </body>
@@ -139,12 +141,12 @@ list_items = "".join(
 
 index = f'''
 <section class="hero">
-  <h1 class="stack fitbox" aria-label="Sites Pogzada, à medida. Sem templates, sem tretas.">
+  <h1 class="stack fitbox" aria-label="Sites POG Studios, à medida. Power of Graphics.">
     <span class="ln"><span><span class="fit tall l1">{t("Sites", "Sites")}</span></span></span>
-    <span class="ln"><span><span class="fit wide l2">Pogzada</span></span></span>
+    <span class="ln"><span><span class="fit wide l2">POG</span></span></span>
     <span class="ln"><span><span class="fit serif l3">{t("À medida", "Made to fit")}</span></span></span>
-    <span class="ln"><span><span class="fit cond thin l4">{t("Sem templates. Sem tretas.", "No templates. No nonsense.")}</span></span></span>
-    <svg class="mark" viewBox="0 0 320 190" aria-hidden="true"><text x="14" y="150" font-size="190">lda</text></svg>
+    <span class="ln"><span><span class="fit cond thin l4">Power of Graphics</span></span></span>
+    <svg class="mark" viewBox="0 0 560 200" aria-hidden="true"><text x="14" y="150" font-size="170">studios</text></svg>
   </h1>
   <div class="hero-media" data-carousel data-auto>
     <div class="slides" data-track>{slides}</div>
@@ -177,8 +179,8 @@ index = f'''
 
 <section class="split">
   <div class="split-txt rv">
-    <p class="caps">{t("Na Pogzada fazemos sites à mão, linha a linha, para negócios que querem parecer tão bons online como são ao vivo. Rápidos, bonitos, fáceis de encontrar no Google e feitos para trazer clientes. Sem templates repetidos, sem letras pequenas.",
-                        "At Pogzada we build websites by hand, line by line, for businesses that want to look as good online as they are in person. Fast, good-looking, easy to find on Google and built to bring in customers. No recycled templates, no small print.")}</p>
+    <p class="caps">{t("Na POG Studios fazemos sites à mão, linha a linha, para negócios que querem parecer tão bons online como são ao vivo. Rápidos, bonitos, fáceis de encontrar no Google e feitos para trazer clientes. Sem templates repetidos, sem letras pequenas.",
+                        "At POG Studios we build websites by hand, line by line, for businesses that want to look as good online as they are in person. Fast, good-looking, easy to find on Google and built to bring in customers. No recycled templates, no small print.")}</p>
     <h2 class="cond">{t("Fala connosco", "Talk to us")}</h2>
     <p class="small">{t("Conta-nos a ideia. Mandamos uma proposta<br>sem compromisso.", "Tell us the idea. We send a proposal,<br>no strings attached.")}</p>
     <a class="pill" href="contacto.html">{t("Escrever-nos", "Write to us")}</a>
@@ -186,8 +188,8 @@ index = f'''
   <a class="checker rv" href="estudio.html"><span><b>{t("O estúdio", "The studio")}</b><small>Rafa &amp; Miguel · @rafa · @miguel</small></span></a>
 </section>
 '''
-page("index.html", "PogzadaLDA · Websites à medida", "PogzadaLDA · Websites made to fit",
-     "PogzadaLDA: estúdio de websites em Lisboa. Sites feitos à mão para negócios locais.", index)
+page("index.html", "POG Studios · Websites à medida", "POG Studios · Websites made to fit",
+     "POG Studios: estúdio de websites em Lisboa. Sites feitos à mão para negócios locais.", index)
 
 # ------------------------------------------------------------------ trabalho
 cards = "".join(f'''
@@ -206,7 +208,7 @@ trabalho = f'''
 </section>
 <p class="disclaim">{t("Todos os projetos desta página são conceitos com nomes fictícios, feitos para mostrar o nosso trabalho.", "Every project on this page is a concept with a made-up name, built to show our work.")}</p>
 '''
-page("trabalho.html", "Trabalho · PogzadaLDA", "Work · PogzadaLDA", "Portefólio da PogzadaLDA.", trabalho)
+page("trabalho.html", "Trabalho · POG Studios", "Work · POG Studios", "Portefólio da POG Studios.", trabalho)
 
 # ------------------------------------------------------------------ servicos
 SVCS = [
@@ -241,14 +243,14 @@ servicos = f'''
 <h2 class="tall sec-h rv">{t("Como trabalhamos", "How we work")}</h2>
 <section class="steps">{steps_html}</section>
 '''
-page("servicos.html", "Serviços · PogzadaLDA", "Services · PogzadaLDA", "Serviços da PogzadaLDA: landing pages, sites, lojas online e manutenção.", servicos)
+page("servicos.html", "Serviços · POG Studios", "Services · POG Studios", "Serviços da POG Studios: landing pages, sites, lojas online e manutenção.", servicos)
 
 # ------------------------------------------------------------------ estudio
 estudio = f'''
 <section class="ph">
   <h1 class="tall">{t("Estúdio", "Studio")}</h1>
   <div><p class="serif">{t("Dois amigos,<br>um estúdio de websites.", "Two friends,<br>one website studio.")}</p>
-  <span class="hand">{t("Lisboa, desde 2026", "Lisbon, since 2026")}</span></div>
+  <span class="hand">{t("POG quer dizer Power of Graphics", "POG stands for Power of Graphics")}</span></div>
 </section>
 <section class="people">
   <div class="person rv"><span class="init" aria-hidden="true">R</span><div><h2 class="cond">Rafa</h2><p>{t("Design e desenvolvimento.", "Design and development.")}</p><a class="pill ig" href="{IG_RAFA}" target="_blank" rel="noopener">@rafa</a></div></div>
@@ -257,14 +259,15 @@ estudio = f'''
 <section class="about">
   <h2 class="serif rv">{t("Sites que parecem<br>o teu negócio,<br>não um template.", "Sites that look like<br>your business,<br>not a template.")}</h2>
   <div class="rv">
-    <p>{t("Começámos a Pogzada porque vimos demasiados negócios bons escondidos atrás de sites maus, ou sem site nenhum.", "We started Pogzada because we saw too many good businesses hidden behind bad websites, or no website at all.")}</p>
+    <p class="mean">{t("<b>POG = Power of Graphics.</b> Acreditamos que um bom design muda a forma como as pessoas veem um negócio.", "<b>POG = Power of Graphics.</b> We believe good design changes how people see a business.")}</p>
+    <p>{t("Começámos o POG Studios porque vimos demasiados negócios bons escondidos atrás de sites maus, ou sem site nenhum.", "We started POG Studios because we saw too many good businesses hidden behind bad websites, or no website at all.")}</p>
     <p>{t("Cada projeto é desenhado de raiz: cores, letras e textos escolhidos para aquela marca. Escrevemos o código à mão, por isso os sites são leves, rápidos e fáceis de mudar.", "Every project is designed from scratch: colours, type and copy chosen for that brand. We write the code by hand, so the sites are light, fast and easy to change.")}</p>
     <p>{t("Somos dois. Falas sempre connosco, do primeiro café ao dia do lançamento.", "We are two people. You always talk to us, from the first coffee to launch day.")}</p>
     <a class="pill solid" href="contacto.html">{t("Vamos falar", "Let's talk")}</a>
   </div>
 </section>
 '''
-page("estudio.html", "Estúdio · PogzadaLDA", "Studio · PogzadaLDA", "Quem somos: Rafa e Miguel, PogzadaLDA.", estudio)
+page("estudio.html", "Estúdio · POG Studios", "Studio · POG Studios", "Quem somos: Rafa e Miguel, POG Studios.", estudio)
 
 # ------------------------------------------------------------------ contacto
 contacto = f'''
@@ -277,7 +280,7 @@ contacto = f'''
   <div class="c-lines rv">
     <a href="mailto:{MAIL}"><small>Email</small>{MAIL}</a>
     <a href="tel:+351900000000"><small>{t("Telefone", "Phone")}</small>{PHONE}</a>
-    <a href="{IG_CO}" target="_blank" rel="noopener"><small>Instagram</small>@pogzadalda</a>
+    <a href="{IG_CO}" target="_blank" rel="noopener"><small>Instagram</small>@pogstudios</a>
     <a href="{IG_RAFA}" target="_blank" rel="noopener"><small>Rafa</small>@rafa</a>
     <a href="{IG_MIGUEL}" target="_blank" rel="noopener"><small>Miguel</small>@miguel</a>
   </div>
@@ -290,5 +293,5 @@ contacto = f'''
   </form>
 </section>
 '''
-page("contacto.html", "Contacto · PogzadaLDA", "Contact · PogzadaLDA", "Fala com a PogzadaLDA.", contacto)
+page("contacto.html", "Contacto · POG Studios", "Contact · POG Studios", "Fala com a POG Studios.", contacto)
 print("built", [f for f, _ in PAGES])

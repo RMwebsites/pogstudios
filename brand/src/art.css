@@ -1,0 +1,9 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Caveat:wght@500..700&family=Instrument+Serif&family=Six+Caps&display=block");
+:root{--bg:#EDEDED;--ink:#1E1E1E;--accent:#2323FF;--check:repeating-conic-gradient(var(--ink) 0 25%,var(--accent) 0 50%)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:transparent;overflow:hidden}
+.tall{font-family:"Six Caps";text-transform:uppercase;line-height:.84;font-weight:400}
+.wide{font-family:"Archivo";font-stretch:125%;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:.9}
+.cond{font-family:"Archivo";font-stretch:62%;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:.95}
+.serif{font-family:"Instrument Serif";line-height:.9}
+.hand{font-family:"Caveat";font-weight:700;color:var(--accent)}
