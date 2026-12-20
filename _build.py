@@ -3,7 +3,7 @@
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-V = "11"  # bump to bust the CSS/JS cache
+V = "12"  # bump to bust the CSS/JS cache
 
 def t(pt, en):
     return f'<span class="pt">{pt}</span><span class="en">{en}</span>'
@@ -32,27 +32,27 @@ PAGES = [
 
 # ---- six fictional concepts (placeholders until real clients exist) ----
 PROJECTS = [
-    dict(cls="m-tasca", slug="tasca-do-largo", tagline="Aberto hoje", name="Tasca do Largo", url="tascadolargo.pt",
+    dict(cls="m-tasca", slug="tasca-do-largo", cards=[('Bacalhau à Brás', '14 €'), ('Polvo à lagareiro', '19 €'), ('Pastel de nata', '2 €')], tagline="Aberto hoje", name="Tasca do Largo", url="tascadolargo.pt",
          nav=["Menu", "Reservas", "Contacto"], h="Tasca do Largo", p="Cozinha portuguesa, petiscos ao balcão e reservas online.", b="Reservar mesa",
          cat=t("Restaurante", "Restaurant"), scope=t("Site + reservas", "Site + bookings"),
          desc=t("Site de uma página com menu, horário e reservas.", "One-page site with menu, opening hours and bookings.")),
-    dict(cls="m-clinica", slug="clinica-aurora", tagline="Marcações online", name="Clínica Aurora", url="clinicaaurora.pt",
+    dict(cls="m-clinica", slug="clinica-aurora", cards=[('Nutrição', 'Seg a Sex'), ('Psicologia', 'Online'), ('Fisioterapia', 'Sábados')], tagline="Marcações online", name="Clínica Aurora", url="clinicaaurora.pt",
          nav=["Equipa", "Especialidades", "Marcar"], h="Cuidar com tempo", p="Consultas de nutrição, psicologia e fisioterapia em Lisboa.", b="Marcar consulta",
          cat=t("Saúde", "Health"), scope=t("Site + marcações", "Site + appointments"),
          desc=t("Equipa, especialidades e marcações sem chamadas.", "Team, specialties and booking without phone calls.")),
-    dict(cls="m-forno", slug="forno-da-graca", tagline="Fornada das 7h", name="Forno da Graça", url="fornodagraca.pt",
+    dict(cls="m-forno", slug="forno-da-graca", cards=[('Pão de Mafra', '1,80 €'), ('Broa de milho', '2,50 €'), ('Bolo de arroz', '1,20 €')], tagline="Fornada das 7h", name="Forno da Graça", url="fornodagraca.pt",
          nav=["Pão", "Bolos", "Encomendas"], h="Pão quente às 7h", p="Padaria de bairro com encomendas para levantar.", b="Encomendar",
          cat=t("Padaria", "Bakery"), scope=t("Site + encomendas", "Site + orders"),
          desc=t("Montra do dia e encomendas para levantar.", "Daily showcase and pick-up orders.")),
-    dict(cls="m-ginasio", slug="ginasio-ferro", tagline="Aula às 19h", name="Ginásio Ferro", url="ginasioferro.pt",
+    dict(cls="m-ginasio", slug="ginasio-ferro", cards=[('Cross 07:00', '12 vagas'), ('Boxe 19:00', '5 vagas'), ('Yoga 20:30', '8 vagas')], tagline="Aula às 19h", name="Ginásio Ferro", url="ginasioferro.pt",
          nav=["Aulas", "Planos", "Aderir"], h="Treina forte", p="Aulas de grupo, treino livre e planos sem fidelização.", b="Aderir já",
          cat=t("Fitness", "Fitness"), scope=t("Site + horários", "Site + timetable"),
          desc=t("Horário de aulas vivo e adesão em dois passos.", "Live class timetable and two-step sign-up.")),
-    dict(cls="m-atelier", slug="atelier-norte", tagline="12 projetos", name="Atelier Norte", url="ateliernorte.pt",
+    dict(cls="m-atelier", slug="atelier-norte", cards=[('Casa Lapa', '2025'), ('Loft Bonfim', '2024'), ('Casa Foz', '2023')], tagline="12 projetos", name="Atelier Norte", url="ateliernorte.pt",
          nav=["Projetos", "Atelier", "Contacto"], h="Casas com luz", p="Arquitetura residencial e reabilitação no Porto.", b="Ver projetos",
          cat=t("Arquitetura", "Architecture"), scope=t("Portefólio", "Portfolio"),
          desc=t("Portefólio de projetos com fichas técnicas.", "Project portfolio with technical sheets.")),
-    dict(cls="m-loja", slug="loja-mare", tagline="Envios grátis", name="Loja Maré", url="lojamare.pt",
+    dict(cls="m-loja", slug="loja-mare", cards=[('Hoodie Maré', '49 €'), ('T-shirt Onda', '25 €'), ('Gorro Norte', '19 €')], tagline="Envios grátis", name="Loja Maré", url="lojamare.pt",
          nav=["Loja", "Coleções", "Carrinho"], h="Feito para o mar", p="Roupa de surf desenhada na Ericeira.", b="Comprar",
          cat=t("Loja online", "Online shop"), scope=t("Loja online", "Online shop"),
          desc=t("Loja com catálogo, carrinho e pagamentos.", "Store with catalogue, cart and payments.")),
@@ -63,7 +63,7 @@ def mock(pr, deco=False):
     return f'''<div class="mock {pr["cls"]}" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><span>{pr["url"]}</span></div>
 <div class="pg"><div class="nav"><span>{pr["name"]}</span><u>{nav}</u></div>
 <div class="big"><span class="tag">{pr["tagline"]}</span><h3>{pr["h"]}</h3><p>{pr["p"]}</p><span class="btn">{pr["b"]}</span></div>
-<div class="row"><div></div><div></div><div></div></div>{'<i class="deco"></i>' if deco else ''}</div></div>'''
+<div class="row">{"".join(f"<div><em></em><b>{a}</b><small>{b}</small></div>" for a, b in pr["cards"])}</div>{'<i class="deco"></i>' if deco else ''}</div></div>'''
 
 def head(title_pt, title_en, desc):
     return f'''<!DOCTYPE html>

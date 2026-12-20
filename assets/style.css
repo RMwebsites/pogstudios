@@ -82,8 +82,8 @@ main{padding-top:88px}
 .stack .l4{margin-top:4px}
 .stack .ln{padding-top:.14em;margin-top:-.14em}
 .stack .ln:first-child{padding-top:0;margin-top:0}
-.stack .mark{position:absolute;left:30%;top:40%;width:74%;pointer-events:none;overflow:visible}
-.stack .mark text{font-family:var(--f-hand);font-weight:700;fill:rgba(35,35,255,.06);stroke:var(--accent);stroke-width:5;stroke-linejoin:round;paint-order:stroke}
+.stack .mark{position:absolute;left:24%;top:36%;width:86%;pointer-events:none;overflow:visible}
+.stack .mark text{font-family:var(--f-hand);font-weight:700;fill:rgba(35,35,255,.06);stroke:var(--accent);stroke-width:7;stroke-linejoin:round;paint-order:stroke}
 .hero-media{position:relative;margin-top:10px;height:740px;background:var(--ink);overflow:hidden}
 .slides{position:absolute;inset:0;display:flex;transition:transform .9s var(--ease)}
 .slide{flex:0 0 100%;height:100%;position:relative;display:grid;place-items:start;padding:9% 0 0 9%;overflow:hidden}
@@ -110,10 +110,12 @@ main{padding-top:88px}
 .mock .big p{margin-top:1em;font:400 1.25em/1.35 system-ui;max-width:32em;opacity:.75}
 .mock .btn{display:inline-block;margin-top:1.6em;padding:.8em 1.6em;border-radius:99px;background:var(--m-acc);color:var(--m-bg);font:700 1.05em/1 system-ui}
 .mock .row{display:grid;grid-template-columns:repeat(3,1fr);gap:4%}
-.mock .row div{position:relative;aspect-ratio:4/3;border-radius:5px;overflow:hidden;background:linear-gradient(155deg,color-mix(in srgb,var(--m-acc) 70%,#fff) 0%,var(--m-acc) 45%,color-mix(in srgb,var(--m-acc) 55%,#000) 100%)}
-.mock .row div::before{content:"";position:absolute;width:58%;aspect-ratio:1;border-radius:50%;right:-12%;bottom:-18%;background:color-mix(in srgb,var(--m-acc) 40%,var(--m-bg));opacity:.55}
-.mock .row div::after{content:"";position:absolute;left:9%;bottom:11%;width:46%;height:9%;border-radius:2px;background:var(--m-bg);box-shadow:0 1.6em 0 -.1em color-mix(in srgb,var(--m-bg) 60%,transparent)}
-.mock .row div:nth-child(2){filter:hue-rotate(-12deg) brightness(.92)}.mock .row div:nth-child(3){filter:brightness(.78)}
+.mock .row>div{display:flex;flex-direction:column;gap:.35em;min-width:0}
+.mock .row em{position:relative;display:block;aspect-ratio:4/3;border-radius:5px;overflow:hidden;background:linear-gradient(155deg,color-mix(in srgb,var(--m-acc) 70%,#fff) 0%,var(--m-acc) 45%,color-mix(in srgb,var(--m-acc) 55%,#000) 100%)}
+.mock .row em::before{content:"";position:absolute;width:62%;aspect-ratio:1;border-radius:50%;right:-14%;bottom:-22%;background:color-mix(in srgb,var(--m-acc) 35%,var(--m-bg));opacity:.6}
+.mock .row div:nth-child(2) em{filter:brightness(.86) saturate(.9)}.mock .row div:nth-child(3) em{filter:brightness(.72)}
+.mock .row b{font:700 1.05em/1.1 system-ui;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mock .row small{font:500 .95em/1 system-ui;opacity:.65}
 .mock .deco{position:absolute;right:-6%;top:18%;width:46%;aspect-ratio:1;border-radius:50%;background:var(--m-acc);opacity:.95}
 .slide .mock{font-size:15px}
 .card .mock{font-size:8px}
@@ -138,7 +140,7 @@ main{padding-top:88px}
 .framed .mock{width:100%;height:auto;aspect-ratio:9/16;max-height:100%;border-radius:22px;grid-template-rows:24px 1fr}
 .framed .mock .bar span{flex-basis:60%}
 .framed .mock .row{grid-template-columns:1fr 1fr}
-.framed .mock .row div:nth-child(3){display:none}
+.framed .mock .row>div:nth-child(3){display:none}
 .tape{position:absolute;width:150px;height:60px;background:repeating-conic-gradient(var(--ink) 0 25%,var(--accent) 0 50%) 0 0/20px 20px;transform:rotate(-34deg);box-shadow:0 2px 0 rgba(0,0,0,.05)}
 .tape.a{left:-62px;top:-28px}
 .tape.b{right:-40px;bottom:-12px}
