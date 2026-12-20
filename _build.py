@@ -3,7 +3,7 @@
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-V = "12"  # bump to bust the CSS/JS cache
+V = "13"  # bump to bust the CSS/JS cache
 
 def t(pt, en):
     return f'<span class="pt">{pt}</span><span class="en">{en}</span>'
